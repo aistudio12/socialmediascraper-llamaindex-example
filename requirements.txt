@@ -1,0 +1,4 @@
+llama-index-tools-mcp==0.7.0
+llama-index-core==0.14.26
+mcp==2.3.0
+socialmediascraper-mcp @ git+https://github.com/aistudio12/socialmediascraper-mcp@0153137aaf8aec4643e99eba77934819e8bd2f6c
