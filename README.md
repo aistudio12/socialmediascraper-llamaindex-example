@@ -41,9 +41,9 @@ See `smoke.py` for the complete runnable setup, tool-name map and MCP structured
 
 ## Outputs and validation
 
-Each `SYNTHETIC_PLAN` is a proposed method/URL/body, idempotency key and dated price estimate; it is not returned social data. The example checks both catalog pages, search, exact required alternatives, four valid previews, and rejection of unknown operations, missing identifiers, unknown fields and wrong primitive types. It fails if `execute_request` enters the allowed tool set.
+Each `SYNTHETIC_PLAN` is a proposed method/URL/body, idempotency key and dated price estimate; it is not returned social data. Its `live_status` is provider-declared snapshot metadata, not a live request executed or verified by this example. The example checks both catalog pages, search, exact required alternatives, four valid previews, and rejection of unknown operations, missing identifiers, unknown fields and wrong primitive types. It fails if `execute_request` enters the allowed tool set.
 
-Runtime verification is pending the first public CI run. Static Python syntax has been checked; this sentence is not a claim that the LlamaIndex runtime has already passed.
+Runtime verified on a standard public GitHub Ubuntu runner, Python 3.11: **14/14 checks passed**, four synthetic plans, 0 LLM calls and 0 social-data requests. The job took 29 seconds; the actual smoke step took 8 seconds. [Public CI evidence](https://github.com/aistudio12/socialmediascraper-llamaindex-example/actions/runs/46497216110) tested runtime commit `9c886e37d32a008147a9f5a219088da682d1b7dd`. The four expected validation-error messages are successful negative checks. Later README-only changes do not change this tested code.
 
 `offline_server.py` forces paid execution off, removes the provider-key environment variable and sets the process estimate budget to zero. Both processes install a Python audit hook that rejects `socket.connect` during this example. This is a diagnostic guard, not an OS security sandbox or an account-wide billing cap. It does not govern unrelated processes or code a user changes later. Installation itself needs network access.
 
